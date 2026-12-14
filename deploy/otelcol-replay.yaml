@@ -1,0 +1,16 @@
+# OpenTelemetry Collector (contrib) config: read the demo's OTLP/JSON files and send them to Jaeger.
+receivers:
+  otlp_json_file:
+    include:
+      - /data/*.otlp.jsonl
+    start_at: beginning
+
+exporters:
+  otlp_http:
+    endpoint: http://jaeger:4318
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp_json_file]
+      exporters: [otlp_http]

@@ -1,0 +1,87 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: js/package-lock.json
+      - name: Install
+        run: |
+          uv sync --all-extras --locked
+          cd js && npm ci
+      - name: Lint, format and types
+        run: make lint
+      - name: Tests (offline, scripted providers)
+        run: make test
+      - name: Demo smoke run
+        run: uv run python -m demo --quiet --runs 500
+      - name: Generated TypeScript prices match the YAML
+        run: uv run python scripts/gen_ts_pricing.py --check
+
+  typescript:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: js/package-lock.json
+      - run: npm ci
+      - name: Type-check and test
+        run: npm test
+      - name: Build
+        run: npm run build
+
+  backends:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Demo traces
+        run: |
+          uv sync --all-extras --locked
+          uv run python -m demo --quiet --runs 20
+      - name: Start Jaeger and Phoenix
+        run: docker compose -f deploy/docker-compose.yml up -d jaeger phoenix
+      - name: Both UIs answer
+        run: |
+          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors -o /dev/null http://localhost:16686/
+          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors -o /dev/null http://localhost:6006/
+      - name: Collector replay puts every demo service in Jaeger
+        run: |
+          docker compose -f deploy/docker-compose.yml --profile replay up -d replay
+          want=$(for f in out/traces/*.otlp.jsonl; do echo "weekend-trip-$(basename "$f" .otlp.jsonl)"; done)
+          for i in $(seq 1 30); do
+            got=$(curl -fsS http://localhost:16686/api/v3/services || true)
+            missing=$(for s in $want; do echo "$got" | grep -q "\"$s\"" || echo "$s"; done)
+            if [ -z "$missing" ]; then
+              echo "$got"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "missing in Jaeger: $missing"
+          docker compose -f deploy/docker-compose.yml --profile replay logs --tail 50 replay
+          exit 1
+      - name: Stop the containers
+        if: always()
+        run: docker compose -f deploy/docker-compose.yml --profile replay down

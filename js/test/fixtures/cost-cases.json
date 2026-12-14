@@ -1,0 +1,193 @@
+{
+  "generatedFrom": "src/agent_otel/data/pricing.yaml",
+  "cases": [
+    {
+      "model": "gpt-4o-mini",
+      "date": "2026-12-11",
+      "usage": {
+        "inputTokens": 1000,
+        "outputTokens": 200,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "expected": {
+        "key": "gpt-4o-mini",
+        "tier": "base",
+        "totalUsd": 0.00027
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "date": "2026-12-11",
+      "usage": {
+        "inputTokens": 1450,
+        "outputTokens": 60,
+        "cacheReadInputTokens": 1024,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "expected": {
+        "key": "gpt-6.2-sol",
+        "tier": "base",
+        "totalUsd": 0.0015544
+      }
+    },
+    {
+      "model": "gpt-6.2-sol-2026-11-30",
+      "date": "2026-12-11",
+      "usage": {
+        "inputTokens": 300000,
+        "outputTokens": 2000,
+        "cacheReadInputTokens": 100000,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "expected": {
+        "key": "gpt-6.2-sol",
+        "tier": "long_context",
+        "totalUsd": 0.85
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "date": "2026-12-11",
+      "usage": {
+        "inputTokens": 820,
+        "outputTokens": 12,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "expected": {
+        "key": "gpt-6-luna",
+        "tier": "base",
+        "totalUsd": 8.8e-05
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "date": "2026-12-11",
+      "usage": {
+        "inputTokens": 2112,
+        "outputTokens": 85,
+        "cacheReadInputTokens": 1800,
+        "cacheWriteInputTokens": 300,
+        "reasoningOutputTokens": 0
+      },
+      "expected": {
+        "key": "claude-sonnet-5-5",
+        "tier": "base",
+        "totalUsd": 0.001804
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "date": "2026-12-11",
+      "usage": {
+        "inputTokens": 150000,
+        "outputTokens": 900,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "expected": {
+        "key": "claude-haiku-5-5",
+        "tier": "long_context",
+        "totalUsd": 0.07725
+      }
+    },
+    {
+      "model": "global.anthropic.claude-fable-5-2",
+      "date": "2026-12-11",
+      "usage": {
+        "inputTokens": 5000,
+        "outputTokens": 700,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "expected": {
+        "key": "claude-fable-5-2",
+        "tier": "base",
+        "totalUsd": 0.068
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "date": "2026-12-31",
+      "usage": {
+        "inputTokens": 1000000,
+        "outputTokens": 1000000,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "expected": {
+        "key": "gemini-3.8-flash",
+        "tier": "base",
+        "totalUsd": 4.5
+      }
+    },
+    {
+      "model": "models/gemini-3.8-flash",
+      "date": "2027-01-01",
+      "usage": {
+        "inputTokens": 1000000,
+        "outputTokens": 1000000,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "expected": {
+        "key": "gemini-3.8-flash",
+        "tier": "base",
+        "totalUsd": 9.0
+      }
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "date": "2026-12-11",
+      "usage": {
+        "inputTokens": 1200,
+        "outputTokens": 190,
+        "cacheReadInputTokens": 800,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 150
+      },
+      "expected": {
+        "key": "gemini-4-hydrogen",
+        "tier": "base",
+        "totalUsd": 0.002085
+      }
+    },
+    {
+      "model": "gemini-3.1-pro-preview",
+      "date": "2026-12-11",
+      "usage": {
+        "inputTokens": 250000,
+        "outputTokens": 1000,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "expected": {
+        "key": "gemini-3.1-pro-preview",
+        "tier": "long_context",
+        "totalUsd": 1.018
+      }
+    },
+    {
+      "model": "gpt-4o-audio-preview",
+      "date": "2026-12-11",
+      "usage": {
+        "inputTokens": 10,
+        "outputTokens": 10,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "expected": null
+    }
+  ]
+}

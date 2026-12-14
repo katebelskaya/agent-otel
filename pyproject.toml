@@ -1,0 +1,88 @@
+[project]
+name = "agent-otel"
+version = "0.1.0"
+description = "Drop-in OpenTelemetry tracing and cost accounting for agent SDKs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Katsiaryna Belskaya" }]
+keywords = ["opentelemetry", "tracing", "genai", "llm", "agents", "observability", "cost"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Monitoring",
+    "Typing :: Typed",
+]
+dependencies = [
+    "opentelemetry-api>=1.40",
+    "opentelemetry-sdk>=1.40",
+    "opentelemetry-exporter-otlp-proto-common>=1.40",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+otlp = [
+    "opentelemetry-exporter-otlp-proto-grpc>=1.40",
+    "opentelemetry-exporter-otlp-proto-http>=1.40",
+]
+openai-agents = ["openai-agents>=0.27"]
+langgraph = ["langgraph>=1.3", "langchain-core>=1.9"]
+google-adk = ["google-adk>=2.16"]
+claude-agent-sdk = ["claude-agent-sdk>=0.2.190"]
+agent-framework = ["agent-framework-core>=1.27"]
+all = ["agent-otel[otlp,openai-agents,langgraph,google-adk,claude-agent-sdk,agent-framework]"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "pytest-asyncio>=1.5",
+    "ruff>=0.17",
+    "mypy>=2.4",
+    "types-pyyaml",
+    "httpx>=0.28",
+    # Agent Framework's OpenAI client, so its tests run the real client against the scripted endpoint.
+    "agent-framework-openai>=1.18",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_otel"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["js", "*.md"]  # README snippets stay compact on purpose
+src = ["src", "."]  # agent_otel and demo sort as this project's own packages
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "C4", "PT"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/agent_otel"]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = false

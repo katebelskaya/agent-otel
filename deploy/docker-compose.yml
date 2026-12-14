@@ -1,0 +1,31 @@
+# Optional local backends for agent-otel traces. The tests and the demo do not need them. CI starts Jaeger and
+# Phoenix from this file on every push and replays the demo's traces into Jaeger (the `backends` job).
+#
+#   docker compose -f deploy/docker-compose.yml up -d
+#   Jaeger UI:  http://localhost:16686   OTLP: localhost:4317 (gRPC), http://localhost:4318/v1/traces (HTTP)
+#   Phoenix UI: http://localhost:6006    OTLP: http://localhost:6006/v1/traces (HTTP)
+#
+#   docker compose -f deploy/docker-compose.yml --profile replay up   # replay out/traces/*.otlp.jsonl into Jaeger
+
+services:
+  jaeger:
+    image: cr.jaegertracing.io/jaegertracing/jaeger:2.23.0
+    ports:
+      - "16686:16686"
+      - "4317:4317"
+      - "4318:4318"
+
+  phoenix:
+    image: arizephoenix/phoenix:latest  # pin a version in production
+    ports:
+      - "6006:6006"
+
+  replay:
+    image: otel/opentelemetry-collector-contrib:latest
+    profiles: ["replay"]
+    command: ["--config=/etc/otelcol/replay.yaml"]
+    volumes:
+      - ./otelcol-replay.yaml:/etc/otelcol/replay.yaml:ro
+      - ../out/traces:/data:ro
+    depends_on:
+      - jaeger
